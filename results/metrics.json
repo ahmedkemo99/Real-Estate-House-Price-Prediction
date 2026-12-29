@@ -1,0 +1,107 @@
+{
+  "dataset": {
+    "rows": 1000,
+    "synthetic": true,
+    "seed": 42,
+    "note": "Original house_data.csv was not in the repo; reproducible synthetic data, same columns."
+  },
+  "features": [
+    "Area",
+    "Bedrooms",
+    "LocationScore",
+    "AreaPerBedroom",
+    "AreaXLocation",
+    "LogArea"
+  ],
+  "models": {
+    "LinearRegression (before)": {
+      "cv": {
+        "mae": 17513.1,
+        "rmse": 22016.61,
+        "r2": 0.9794
+      },
+      "test": {
+        "mae": 17443.5,
+        "rmse": 22188.37,
+        "r2": 0.9805
+      }
+    },
+    "RandomForest": {
+      "cv": {
+        "mae": 18223.96,
+        "rmse": 22889.97,
+        "r2": 0.9778
+      },
+      "test": {
+        "mae": 18498.87,
+        "rmse": 23262.51,
+        "r2": 0.9786
+      }
+    },
+    "HistGradientBoosting": {
+      "cv": {
+        "mae": 17777.0,
+        "rmse": 22174.62,
+        "r2": 0.9791
+      },
+      "test": {
+        "mae": 16920.09,
+        "rmse": 21606.94,
+        "r2": 0.9815
+      }
+    },
+    "XGBoost": {
+      "cv": {
+        "mae": 17171.26,
+        "rmse": 21657.4,
+        "r2": 0.9801
+      },
+      "test": {
+        "mae": 15363.48,
+        "rmse": 19948.42,
+        "r2": 0.9843
+      }
+    },
+    "LightGBM": {
+      "cv": {
+        "mae": 18299.54,
+        "rmse": 22649.29,
+        "r2": 0.9782
+      },
+      "test": {
+        "mae": 17720.85,
+        "rmse": 22448.08,
+        "r2": 0.9801
+      }
+    },
+    "CatBoost": {
+      "cv": {
+        "mae": 15915.58,
+        "rmse": 19916.83,
+        "r2": 0.9832
+      },
+      "test": {
+        "mae": 15523.02,
+        "rmse": 19650.85,
+        "r2": 0.9847
+      }
+    }
+  },
+  "best_by_test_mae": "XGBoost",
+  "shap_mean_abs": {
+    "AreaXLocation": 80338.84,
+    "LocationScore": 58675.98,
+    "Bedrooms": 15973.24,
+    "Area": 13929.14,
+    "AreaPerBedroom": 11701.77,
+    "LogArea": 609.63
+  },
+  "prediction_interval": {
+    "method": "split-conformal",
+    "nominal": "80%",
+    "test_coverage": 0.83,
+    "half_width": 26824.76,
+    "mean_width": 53649.52
+  },
+  "example_prediction": 605002.44
+}
